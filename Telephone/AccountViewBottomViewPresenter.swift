@@ -33,13 +33,19 @@ final class AccountViewBottomViewPresenter: NSObject {
 
     @objc func hideWithoutAnimation() {
         constraint.constant = 0
+        button.isHidden = true
     }
 
     private func show() {
+        button.isHidden = false
         constraint.animator().constant = height
     }
 
     private func hide() {
+        // The button is only centered in the bottom view, which does not clip its
+        // subviews. Collapsing the height constraint alone leaves the button poking
+        // out below the window edge, so hide the button itself as well.
+        button.isHidden = true
         constraint.animator().constant = 0
     }
 }
