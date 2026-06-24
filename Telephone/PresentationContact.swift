@@ -65,10 +65,13 @@ extension PresentationContact {
     convenience init(contact: MatchedContact, color: NSColor) {
         switch contact.address {
         case let .phone(number, label):
+            // Display the number grouped (German style); keep `address` as raw
+            // digits so copying and redialing use the unformatted number.
+            let formatted = GermanPhoneNumberFormatter.formattedString(fromNumber: number)
             if contact.name.isEmpty {
-                self.init(title: number, tooltip: "", label: label, color: color, address: number)
+                self.init(title: formatted, tooltip: "", label: label, color: color, address: number)
             } else {
-                self.init(title: contact.name, tooltip: number, label: label, color: color, address: number)
+                self.init(title: contact.name, tooltip: formatted, label: label, color: color, address: number)
             }
         case let .email(address, label):
             if contact.name.isEmpty {

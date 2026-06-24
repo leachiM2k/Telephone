@@ -750,6 +750,8 @@
 		AAF29B180F58107F007B5036 /* AKABRecord+Querying.m in Sources */ = {isa = PBXBuildFile; fileRef = AAB5AAC10F2E7A7D00A57531 /* AKABRecord+Querying.m */; };
 		AAF6336A1056FEA600CF6C3B /* ActiveAccountViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AAF633691056FEA600CF6C3B /* ActiveAccountViewController.m */; };
 		CDF1A0000000000000000003 /* CallDestinationTokenField.m in Sources */ = {isa = PBXBuildFile; fileRef = CDF1A0000000000000000002 /* CallDestinationTokenField.m */; };
+		CDF1A0000000000000000014 /* GermanPhoneNumberFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDF1A0000000000000000013 /* GermanPhoneNumberFormatter.swift */; };
+		CDF1A0000000000000000012 /* PhoneNumberKit in Frameworks */ = {isa = PBXBuildFile; productRef = CDF1A0000000000000000011 /* PhoneNumberKit */; };
 		AAFA9B1D0EE1D8FC009A45CB /* AKSIPURIFormatter.m in Sources */ = {isa = PBXBuildFile; fileRef = AAFA9B1C0EE1D8FC009A45CB /* AKSIPURIFormatter.m */; };
 		AAFA9C3D0EE411BA009A45CB /* AKTelephoneNumberFormatter.m in Sources */ = {isa = PBXBuildFile; fileRef = AAFA9C3C0EE411BA009A45CB /* AKTelephoneNumberFormatter.m */; };
 		AAFC00261074D0B50018C7DA /* NetworkPreferencesView.xib in Resources */ = {isa = PBXBuildFile; fileRef = AAFC00251074D0B50018C7DA /* NetworkPreferencesView.xib */; };
@@ -1737,6 +1739,7 @@
 		AAF633691056FEA600CF6C3B /* ActiveAccountViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; indentWidth = 4; lastKnownFileType = sourcecode.c.objc; path = ActiveAccountViewController.m; sourceTree = "<group>"; tabWidth = 4; };
 		CDF1A0000000000000000001 /* CallDestinationTokenField.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CallDestinationTokenField.h; sourceTree = "<group>"; };
 		CDF1A0000000000000000002 /* CallDestinationTokenField.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CallDestinationTokenField.m; sourceTree = "<group>"; };
+		CDF1A0000000000000000013 /* GermanPhoneNumberFormatter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GermanPhoneNumberFormatter.swift; sourceTree = "<group>"; };
 		AAFA2BAC1BCD812C00066CFC /* UserAgentSoundIOSelectionUseCase.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UserAgentSoundIOSelectionUseCase.swift; sourceTree = "<group>"; };
 		AAFA2BB01BCD814000066CFC /* UserAgentSoundIOSelectionUseCaseTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = UserAgentSoundIOSelectionUseCaseTests.swift; path = UseCasesTests/UserAgentSoundIOSelectionUseCaseTests.swift; sourceTree = SOURCE_ROOT; };
 		AAFA2BB31BCD815100066CFC /* UserAgent.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UserAgent.swift; sourceTree = "<group>"; };
@@ -1771,6 +1774,7 @@
 				AA4D49091BB99DCC004D1D4B /* AudioUnit.framework in Frameworks */,
 				AA4D49071BB99DBF004D1D4B /* AudioToolbox.framework in Frameworks */,
 				8AA749321D75FF18000587DC /* StoreKit.framework in Frameworks */,
+				CDF1A0000000000000000012 /* PhoneNumberKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3304,6 +3308,7 @@
 				AAF633691056FEA600CF6C3B /* ActiveAccountViewController.m */,
 				CDF1A0000000000000000001 /* CallDestinationTokenField.h */,
 				CDF1A0000000000000000002 /* CallDestinationTokenField.m */,
+				CDF1A0000000000000000013 /* GermanPhoneNumberFormatter.swift */,
 			);
 			name = Account;
 			sourceTree = "<group>";
@@ -3496,6 +3501,9 @@
 				8AE7062D1D491C220060FF4F /* PBXTargetDependency */,
 			);
 			name = Telephone;
+			packageProductDependencies = (
+				CDF1A0000000000000000011 /* PhoneNumberKit */,
+			);
 			productInstallPath = "$(HOME)/Applications";
 			productName = Telephone;
 			productReference = 8D1107320486CEB800E47090 /* Telephone.app */;
@@ -3767,6 +3775,9 @@
 				Base,
 			);
 			mainGroup = 29B97314FDCFA39411CA2CEA /* Telephone */;
+			packageReferences = (
+				CDF1A0000000000000000010 /* XCRemoteSwiftPackageReference "PhoneNumberKit" */,
+			);
 			preferredProjectObjectVersion = 77;
 			projectDirPath = "";
 			projectRoot = "";
@@ -4086,6 +4097,7 @@
 				8AD6597F1D37C987008A1007 /* StoreViewEventTarget.swift in Sources */,
 				AAF6336A1056FEA600CF6C3B /* ActiveAccountViewController.m in Sources */,
 				CDF1A0000000000000000003 /* CallDestinationTokenField.m in Sources */,
+				CDF1A0000000000000000014 /* GermanPhoneNumberFormatter.swift in Sources */,
 				8A78F3372125980000B64867 /* SimpleSystemAudioDevice+CoreAudio.swift in Sources */,
 				8A769CF82825A3E200BC57CB /* Clipboard.swift in Sources */,
 				8A850B472049C64B0072E197 /* AKSIPUserAgent+Calls.swift in Sources */,
@@ -5972,6 +5984,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		CDF1A0000000000000000010 /* XCRemoteSwiftPackageReference "PhoneNumberKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/marmelroy/PhoneNumberKit.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.3.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		CDF1A0000000000000000011 /* PhoneNumberKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CDF1A0000000000000000010 /* XCRemoteSwiftPackageReference "PhoneNumberKit" */;
+			productName = PhoneNumberKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 29B97313FDCFA39411CA2CEA /* Project object */;
 }
