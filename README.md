@@ -3,10 +3,28 @@ calls over the Internet or your company network. If your phone line
 supports SIP protocol, you can use it on your Mac instead of a
 physical phone anywhere you have a decent network connection.
 
-This fork tracks current security patches and adds WebRTC AEC3 echo
-cancellation. Build target is **Apple Silicon (arm64) only**.
+This is an independently maintained fork. Compared to upstream it:
+
+- tracks current third-party libraries and security patches
+  (PJSIP 2.15.1, Opus 1.5.2, LibreSSL 4.3.1);
+- enables **WebRTC AEC3** echo cancellation;
+- formats telephone numbers for the **German** numbering plan using
+  Google's libphonenumber (via the PhoneNumberKit Swift package);
+- unlocks the formerly paid "Pro" features (full call history, up to 30
+  simultaneous calls, no purchase reminder);
+- fixes a crash/hang when placing a call from the destination field on
+  recent macOS.
+
+Build target is **Apple Silicon (arm64) only**, deployment target
+macOS 13.5.
 
 ## Building
+
+The `PhoneNumberKit` dependency is managed by Swift Package Manager and
+is resolved automatically by Xcode (or `xcodebuild`) on first build — no
+manual step is required. The remaining libraries below are vendored as
+prebuilt static libraries under `ThirdParty/` and only need to be rebuilt
+when their versions change.
 
 ### Opus
 
@@ -73,6 +91,21 @@ Build and install (remove `--with-opus` if you don't need Opus; remove
 
 
 Build Telephone.
+
+## Packaging for distribution
+
+`build-pkg.sh` builds, signs, packages and notarizes a distributable
+`.pkg`. It requires a *Developer ID Application* and a *Developer ID
+Installer* certificate (different from the *Apple Development* certificate
+used for local runs) and stored `notarytool` credentials. Configure it via
+environment variables (see the comments at the top of the script):
+
+    $ APP_IDENTITY="Developer ID Application: NAME (TEAMID)" \
+      INSTALLER_IDENTITY="Developer ID Installer: NAME (TEAMID)" \
+      NOTARY_PROFILE=telephone-notary \
+      ./build-pkg.sh
+
+The signed, stapled package is written to `Builds/Telephone.pkg`.
 
 ## Contribution
 
