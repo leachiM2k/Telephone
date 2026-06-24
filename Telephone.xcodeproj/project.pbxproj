@@ -5656,7 +5656,9 @@
 					"-lgsmcodec-arm-apple-darwin",
 					"-lspeex-arm-apple-darwin",
 					"-lilbccodec-arm-apple-darwin",
+					"-lwebrtc-aec3-arm-apple-darwin",
 					"-lpj-arm-apple-darwin",
+					"-lc++",
 					"-lcrypto",
 					"-lssl",
 					"-lopus",
@@ -5707,7 +5709,9 @@
 					"-lgsmcodec-arm-apple-darwin",
 					"-lspeex-arm-apple-darwin",
 					"-lilbccodec-arm-apple-darwin",
+					"-lwebrtc-aec3-arm-apple-darwin",
 					"-lpj-arm-apple-darwin",
+					"-lc++",
 					"-lcrypto",
 					"-lssl",
 					"-lopus",
@@ -5723,6 +5727,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -5780,6 +5785,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
