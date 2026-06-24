@@ -85,7 +85,12 @@ NSString * const kPhoneLabel = @"PhoneLabel";
     if (![self canMakeCall]) {
         return;
     }
-    
+
+    // Commit the token field's field editor before the call window's display
+    // cycle begins; otherwise -_validateEditing: can run re-entrantly during
+    // layout. Belt-and-suspenders with CallDestinationTokenField.
+    [self.view.window makeFirstResponder:nil];
+
     NSDictionary *callDestinationDict = [[self callDestinationField] objectValue][0][[self callDestinationURIIndex]];
     NSString *phoneLabel = callDestinationDict[kPhoneLabel];
     
