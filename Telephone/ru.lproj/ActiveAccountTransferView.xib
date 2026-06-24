@@ -46,7 +46,7 @@ Gw
                         <action selector="closeSheet:" target="-1" id="16"/>
                     </connections>
                 </button>
-                <tokenField verticalHuggingPriority="750" id="8">
+                <tokenField verticalHuggingPriority="750" id="8" customClass="CallDestinationTokenField">
                     <rect key="frame" x="20" y="49" width="280" height="24"/>
                     <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                     <tokenFieldCell key="cell" selectable="YES" editable="YES" borderStyle="bezel" alignment="left" drawsBackground="YES" allowsEditingTextAttributes="YES" id="9">
